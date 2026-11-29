@@ -1,5 +1,6 @@
 name: "Build webOS"
 description: "Install dependencies and build binaries for webOS"
+
 inputs:
   build-type:
     description: 'CMake build type'
@@ -32,7 +33,7 @@ runs:
         "$SDK_DIR/relocate-sdk.sh"
         echo "TOOLCHAIN_FILE=$SDK_DIR/share/buildroot/toolchainfile.cmake" >> "$GITHUB_ENV"
 
-        - name: Run easy_build
+    - name: Run easy_build
       shell: bash
       env:
         CMAKE_POLICY_VERSION_MINIMUM: "3.5"
