@@ -32,6 +32,8 @@ runs:
         "$SDK_DIR/relocate-sdk.sh"
         echo "TOOLCHAIN_FILE=$SDK_DIR/share/buildroot/toolchainfile.cmake" >> "$GITHUB_ENV"
 
-    - name: Run easy_build
+        - name: Run easy_build
       shell: bash
-      run: ./scripts/webos/easy_build.sh -DCMAKE_BUILD_TYPE=${{ inputs.build-type }}
+      env:
+        CMAKE_POLICY_VERSION_MINIMUM: "3.5"
+      run: ./scripts/webos/easy_build.sh -DCMAKE_BUILD_TYPE=${{ inputs.build-type }} -DCMAKE_POLICY_VERSION_MINIMUM=3.5
