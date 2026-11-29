@@ -4,12 +4,12 @@
     "vendor": "Mariotaku Lee",
     "type": "native",
     "main": "bin/moonlight",
-    "title": "Moonlight",
+    "title": "Artemis TV Experimental",
     "icon": "icon.png",
     "iconColor": "#ffffff",
     "largeIcon": "icon_large.png",
     "splashBackground": "splash.png",
-    "dialAppName": "Moonlight",
-    "appDescription": "Open Source NVIDIA GameStream Client",
+    "dialAppName": "Artemis TV Experimental",
+    "appDescription": "Experimental Game Streaming Client",
     "supportTouchMode": "full"
 }
