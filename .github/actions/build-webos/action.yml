@@ -16,21 +16,22 @@ runs:
     - name: Download webOS NDK
       uses: robinraju/release-downloader@v1.12
       with:
-        repository: openlgtv/buildroot-nc4
+        repository: "openlgtv/buildroot-nc4"
         tag: webos-a38c582
-        fileName: arm-webos-linux-gnueabi_sdk-buildroot-x86_64.tar.gz
-        out-file-path: /tmp
-        extract: true
+        fileName: "arm-webos-linux-gnueabi_sdk-buildroot-x86_64.tar.gz"
+        out-file-path: "/tmp"
+        extract: false
 
     - name: Extract webOS NDK
       shell: bash
       working-directory: /tmp
       run: |
-        tar xzf arm-webos-linux-gnueabi_sdk-buildroot.tar.gz
-        ./arm-webos-linux-gnueabi_sdk-buildroot/relocate-sdk.sh
+        tar xzf arm-webos-linux-gnueabi_sdk-buildroot-x86_64.tar.gz
+        SDK_DIR="$(dirname "$(find /tmp -name relocate-sdk.sh -type f -print -quit)")"
+        test -f "$SDK_DIR/relocate-sdk.sh"
+        "$SDK_DIR/relocate-sdk.sh"
+        echo "TOOLCHAIN_FILE=$SDK_DIR/share/buildroot/toolchainfile.cmake" >> "$GITHUB_ENV"
 
     - name: Run easy_build
       shell: bash
       run: ./scripts/webos/easy_build.sh -DCMAKE_BUILD_TYPE=${{ inputs.build-type }}
-      env:
-        TOOLCHAIN_FILE: /tmp/arm-webos-linux-gnueabi_sdk-buildroot/share/buildroot/toolchainfile.cmake
